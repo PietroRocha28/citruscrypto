@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citrus Crypto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Citrus Crypto</h1>
+    <p class="subtitle">Compre Bitcoin via Pix, sem KYC, com privacidade total.</p>
+         <div class="price-box">
+       <h3>📈 Cotação do Bitcoin</h3>
+       <div class="price-info">
+         <div class="price-display">
+           <span class="price-label">Preço atual:</span>
+           <span class="price-value" id="bitcoinPrice">R$ 0,00</span>
+         </div>
+         <div class="price-timer">
+           <span class="timer-label">Próxima atualização:</span>
+           <span class="timer-value" id="priceTimer">--:--</span>
+         </div>
+       </div>
+       <div class="price-status" id="priceStatus">
+         <span class="status-text">⏳ Carregando cotação...</span>
+       </div>
+     </div>
+     
+     <div class="info-box">
+       <h3>💰 Taxas e Limites</h3>
+       <div class="fee-grid">
+         <div class="fee-item">
+           <div class="fee-header">⚡ Lightning Network</div>
+           <div class="fee-details">
+             <span class="fee-amount">R$ 2,00</span> fixo + <span class="fee-percent">1,5%</span>
+             <div class="fee-limit">Mínimo: R$ 10,00 | Máximo: R$ 6.000,00</div>
+           </div>
+         </div>
+         <div class="fee-item">
+           <div class="fee-header">🔗 Bitcoin OnChain</div>
+           <div class="fee-details">
+             <span class="fee-amount">R$ 2,00</span> fixo + <span class="fee-percent">1,5%</span>
+             <div class="fee-limit">Mínimo: R$ 100,00 | Máximo: R$ 6.000,00</div>
+           </div>
+         </div>
+       </div>
+       <div class="processing-info">
+         <span class="processing-time">⏱️ Tempo de processamento: até 24h</span>
+       </div>
+     </div>
+    <form id="buyForm">
+      <div class="form-section">
+        <label for="amount">💵 Valor em Reais (R$)</label>
+        <input type="number" id="amount" name="amount" min="10" max="6000" step="0.01" placeholder="Ex: 100,00" required>
+        <div class="amount-info" id="amountInfo"></div>
+      </div>
+      
+      <div class="form-section">
+        <label for="asset">🌐 Rede de Destino</label>
+        <select id="asset" name="asset">
+          <option value="lightning">⚡ Lightning Network</option>
+          <option value="onchain">🔗 Bitcoin OnChain</option>
+        </select>
+      </div>
+      
+             <div class="form-section">
+         <label for="address">📬 Endereço de Recebimento</label>
+         <input type="text" id="address" name="address" placeholder="Lightning Invoice ou endereço Bitcoin" required>
+         <div class="address-info" id="addressInfo"></div>
+         <div class="address-examples">
+           <small>💡 Exemplos:</small><br>
+           <small>Lightning: lnbc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qcc6v9tq...</small><br>
+           <small>Bitcoin: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</small>
+         </div>
+       </div>
+      
+             <div class="fee-preview" id="feePreview" style="display: none;">
+         <h4>📊 Resumo da Transação</h4>
+         <div class="fee-breakdown">
+           <div class="fee-row">
+             <span>Valor solicitado:</span>
+             <span id="requestedAmount">R$ 0,00</span>
+           </div>
+           <div class="fee-row">
+             <span>Taxa fixa:</span>
+             <span id="fixedFee">R$ 2,00</span>
+           </div>
+           <div class="fee-row">
+             <span>Taxa percentual (1,5%):</span>
+             <span id="percentFee">R$ 0,00</span>
+           </div>
+           <div class="fee-row total">
+             <span>Total a pagar:</span>
+             <span id="totalAmount">R$ 0,00</span>
+           </div>
+           <div class="fee-row satoshis">
+             <span>🎯 Você receberá:</span>
+             <span id="satoshisAmount">0 sats</span>
+           </div>
+         </div>
+       </div>
+      
+      <button type="submit" class="submit-btn">🚀 Gerar QR Code Pix</button>
+    </form>
+    <div id="result" style="display:none;">
+      <div class="result-container">
+        <h2>💳 Pagamento Pix</h2>
+        <div class="qr-section">
+          <div id="qrcode"></div>
+          <div class="qr-info">
+            <p class="qr-instruction">📱 Escaneie o QR Code com seu app bancário</p>
+            <div class="pix-code-container">
+              <label>Código Pix:</label>
+              <div class="pix-code-wrapper">
+                <p id="pixcode" class="pix-code"></p>
+                <button id="copyBtn" class="copy-btn">📋 Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+                 <div class="status-section">
+           <div class="status-indicator">
+             <div class="status-dot"></div>
+             <p id="status">⏳ Aguardando pagamento...</p>
+           </div>
+           <div class="receipt-info">
+             <div class="receipt-row">
+               <span>💰 Valor solicitado:</span>
+               <span id="receiptAmount">R$ 0,00</span>
+             </div>
+             <div class="receipt-row">
+               <span>🎯 Você receberá:</span>
+               <span id="receiptSatoshis">0 sats</span>
+             </div>
+           </div>
+         </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html> 
